@@ -1,0 +1,266 @@
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Charm:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=JetBrains+Mono:wght@400;500;600&family=Lora:ital,wght@0,500;0,600;0,700;1,400;1,500&family=Merriweather:wght@700&family=Playfair+Display:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-serif: 'Cormorant Garamond', Georgia, Cambria, "Times New Roman", serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --color-cream: #F9F5EB;
+  --color-cream-deep: #EFE8D8;
+  --color-ink: #1C1917;
+  --color-ink-muted: #57534E;
+  --color-cinnabar: #8B1E1E;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #F9F5EB;
+    color: #1C1917;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    background-color: #F9F5EB;
+    color: #1C1917;
+    overflow-x: hidden;
+  }
+}
+
+/* Subtle archival paper grain texture */
+.paper-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.045'/%3E%3C/svg%3E");
+}
+
+/* ==========================================================================
+   SCOPED STYLES FOR "GÓC NHỎ THƯ VIỆN" (Clean 2-Column Archive Shelf)
+   ========================================================================== */
+
+.lib-corner-scope {
+  --lib-paper: #f6f2ea;
+  --lib-surface: #efe9dd;
+  --lib-ink: #1b1917;
+  --lib-muted: #635c54;
+  --lib-rule: #d8cfc0;
+  --lib-crimson: #7f2323;
+  --lib-oak-ledge: #dfd3be;
+  --lib-serif: 'Lora', Georgia, serif;
+  --lib-sans: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+  --lib-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  background-color: var(--lib-paper);
+  color: var(--lib-ink);
+  font-family: var(--lib-sans);
+}
+
+.lib-font-serif {
+  font-family: var(--lib-serif);
+}
+
+.lib-font-sans {
+  font-family: var(--lib-sans);
+}
+
+.lib-font-mono {
+  font-family: var(--lib-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Light Oak Shelf Bar (#dfd3be, 12px tall, border-radius: 3px) */
+.lib-oak-shelf {
+  height: 12px;
+  border-radius: 3px;
+  background-color: var(--lib-oak-ledge);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    inset 0 -1px 0 rgba(125, 108, 84, 0.25);
+}
+
+/* 10px radial-gradient contact shadow right beneath book bases */
+.lib-contact-shadow {
+  height: 10px;
+  margin-top: -4px;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(27, 25, 23, 0.22) 0%,
+    rgba(27, 25, 23, 0.08) 55%,
+    rgba(27, 25, 23, 0) 80%
+  );
+  pointer-events: none;
+}
+
+/* Book Spine Button (5 individual PNG cutouts) */
+.lib-spine-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  transform: translateY(0);
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1), filter 260ms ease;
+  filter: drop-shadow(1px 3px 4px rgba(27, 25, 23, 0.2));
+}
+
+.lib-spine-btn:hover,
+.lib-spine-btn:focus-visible,
+.lib-spine-btn[data-active='true'] {
+  transform: translateY(-14px);
+  filter: drop-shadow(2px 10px 10px rgba(27, 25, 23, 0.28));
+  z-index: 15;
+}
+
+/* Open Spread Container & Center Spine Hinge Flip */
+.lib-spread-stage {
+  perspective: 1400px;
+}
+
+.book-page-left,
+.lib-spread-paper-left {
+  background: linear-gradient(90deg, #FBF7EE 0%, #FAF4E6 91%, #EAE0CC 100%);
+}
+
+.book-page-right,
+.lib-spread-paper-right {
+  background: linear-gradient(270deg, #FBF7EE 0%, #FAF4E6 91%, #EAE0CC 100%);
+}
+
+.lib-center-crease {
+  background: linear-gradient(
+    90deg,
+    rgba(27, 25, 23, 0) 0%,
+    rgba(27, 25, 23, 0.08) 44%,
+    rgba(27, 25, 23, 0.16) 50%,
+    rgba(27, 25, 23, 0.07) 56%,
+    rgba(27, 25, 23, 0) 100%
+  );
+}
+
+/* Center-hinged flipping leaf (rotates ONLY the leaf, never scales text) */
+.lib-flip-leaf {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 50%;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  pointer-events: none;
+  z-index: 30;
+  background: linear-gradient(90deg, #e7decd 0%, var(--lib-paper) 18%, var(--lib-surface) 100%);
+  border-left: 1px solid var(--lib-rule);
+  box-shadow: -8px 0 24px rgba(27, 25, 23, 0.14);
+  backface-visibility: hidden;
+}
+
+@media (max-width: 767px) {
+  .lib-flip-leaf {
+    left: 0;
+    width: 100%;
+    transform-origin: left center;
+  }
+}
+
+.lib-flip-leaf--next {
+  animation: libLeafTurnNext 380ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.lib-flip-leaf--prev {
+  animation: libLeafTurnPrev 380ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes libLeafTurnNext {
+  0% {
+    transform: rotateY(0deg);
+    opacity: 0.96;
+  }
+  100% {
+    transform: rotateY(-172deg);
+    opacity: 0;
+  }
+}
+
+@keyframes libLeafTurnPrev {
+  0% {
+    transform: rotateY(-172deg);
+    opacity: 0.96;
+  }
+  100% {
+    transform: rotateY(0deg);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lib-spine-btn {
+    transition: none;
+  }
+  .lib-spine-btn:hover,
+  .lib-spine-btn:focus-visible,
+  .lib-spine-btn[data-active='true'] {
+    transform: translateY(-6px);
+  }
+  .lib-flip-leaf--next,
+  .lib-flip-leaf--prev {
+    animation: none;
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   SCOPED TYPOGRAPHY & DROP CAP FOR TIMELINE STAGE DETAIL EXHIBITION
+   ========================================================================== */
+
+.tl-detail-scope {
+  font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+}
+
+.tl-font-display {
+  font-family: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
+}
+
+.tl-font-cormorant {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+.tl-font-subhead {
+  font-family: 'Merriweather', Georgia, serif;
+}
+
+.tl-font-ui {
+  font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+}
+
+.tl-drop-cap {
+  float: left;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-weight: 700;
+  font-size: 3.5rem;
+  line-height: 0.85;
+  color: #8b1e1e;
+  background-color: #f9ebeb;
+  border: 1px solid #e2b8b8;
+  padding: 0.45rem 0.72rem;
+  margin-right: 12px;
+  margin-top: 3px;
+  margin-bottom: 2px;
+}
+
+/* 1FTV VIP Fegon: uses local installed font when present, with high-contrast Vietnamese classic serif fallback.
+   To bundle for all visitors, place 1FTV-VIP-Fegon.ttf / .woff2 in public/fonts/ and prepend url('/fonts/...') to src. */
+@font-face {
+  font-family: '1FTV VIP Fegon';
+  src:
+    local('1FTV VIP Fegon'),
+    local('1FTV-VIP-Fegon'),
+    local('Fegon');
+  font-weight: 400 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+.font-fegon {
+  font-family: '1FTV VIP Fegon', 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+}

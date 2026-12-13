@@ -1,0 +1,8 @@
+{
+  "name": "Bảo tàng Văn học Số — Báo cáo NCKH",
+  "description": "Website báo cáo nghiên cứu khoa học môn Văn: Góc nhỏ thư viện ấm cúng, Trục thời gian văn học tương tác và Trò chơi tương tác.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
