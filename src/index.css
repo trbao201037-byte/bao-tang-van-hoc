@@ -264,3 +264,6 @@
 .font-fegon {
   font-family: '1FTV VIP Fegon', 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
 }
+#nl-badge-frame {
+  display: none !important;
+}
