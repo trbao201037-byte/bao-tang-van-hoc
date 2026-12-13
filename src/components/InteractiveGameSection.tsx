@@ -61,7 +61,7 @@ function VoiceflowEmbeddedChat() {
       const literaryStylesheetUrl = `${origin}/voiceflow-literary.css`;
 
       window.voiceflow.chat.load({
-        verify: { projectID: '6a09d1fe1230ad31460b9ebe' },
+        verify: { projectID: '6b1e2cba4674c188d810496b' },
         url: 'https://general-runtime.voiceflow.com',
         voice: {
           url: 'https://runtime-api.voiceflow.com',
